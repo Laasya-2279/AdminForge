@@ -100,10 +100,17 @@ a browser-only tool look identical to a server one.
 
 ### The escape hatch
 
-`AdminForge.Tools` is a Razor Class Library. A tool that genuinely needs bespoke UI can
-add `Views/Tools/{tool-id}/Form.cshtml` and the core will use it instead of the
-generated form. In practice almost nothing needs this, and a pull request that reaches
-for it should say why.
+All tool forms currently use the shared `_ToolForm.cshtml` partial.
+The form is generated from the tool's input model using `[ToolField]`
+attributes. There is currently no mechanism for discovering or rendering
+per-tool Razor form overrides.
+
+Client-side tools follow the same form-generation mechanism. Their
+JavaScript modules handle browser-side execution and return structured
+result blocks; they do not replace the shared Razor form.
+
+Although `AdminForge.Tools` enables Razor support for MVC, the application
+does not currently use it to discover per-tool form views.
 
 ---
 
